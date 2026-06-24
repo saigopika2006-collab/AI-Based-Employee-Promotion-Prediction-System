@@ -1,0 +1,346 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f5f3;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+/* ── Layout ── */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #111;
+}
+
+header h1 .ti {
+  font-size: 22px;
+  color: #4a6cf7;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* ── Form Card ── */
+.form-card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 1.25rem 0;
+}
+
+/* ── Grid ── */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 520px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ── Form Fields ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+label {
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #111;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+input:focus, select:focus {
+  border-color: #4a6cf7;
+  background: #fff;
+}
+
+/* ── Sliders ── */
+.slider-row {
+  margin-bottom: 14px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.slider-label {
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+}
+
+.slider-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a6cf7;
+  min-width: 40px;
+  text-align: right;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #4a6cf7;
+  height: 4px;
+  cursor: pointer;
+}
+
+/* ── Predict Button ── */
+.predict-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #4a6cf7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.predict-btn:hover { background: #3655d4; }
+.predict-btn:active { transform: scale(0.98); }
+.predict-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.predict-btn .ti { font-size: 18px; }
+
+/* ── Loading Dots ── */
+.loading-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pulse {
+  0%, 80%, 100% { opacity: 0.3; }
+  40% { opacity: 1; }
+}
+
+/* ── Result Card ── */
+.result-card {
+  margin-top: 1.5rem;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1rem;
+}
+
+.score-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.score-high   { background: #e8f5e2; color: #2a7a10; }
+.score-medium { background: #fff4e0; color: #a05c00; }
+.score-low    { background: #fce8e8; color: #a32b2b; }
+
+.result-name {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.result-sub {
+  font-size: 13px;
+  color: #888;
+  margin-top: 2px;
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.badge-high   { background: #e8f5e2; color: #2a7a10; }
+.badge-medium { background: #fff4e0; color: #a05c00; }
+.badge-low    { background: #fce8e8; color: #a32b2b; }
+
+/* ── Verdict ── */
+.verdict {
+  font-size: 14px;
+  font-style: italic;
+  color: #555;
+  border-left: 3px solid #4a6cf7;
+  padding-left: 10px;
+  margin-bottom: 1rem;
+}
+
+/* ── Factor Rows ── */
+.factors { margin-bottom: 1rem; }
+
+.factor-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.factor-label {
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.factor-val {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bar-wrap {
+  width: 80px;
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+/* ── Strengths & Improvements ── */
+.list-section { margin-top: 1rem; }
+
+.list-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  margin-bottom: 8px;
+}
+
+.list-item {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  padding: 4px 0;
+  align-items: flex-start;
+  color: #333;
+}
+
+.list-item .ti {
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ti-check { color: #2a7a10; }
+.ti-arrow-up { color: #a05c00; }
+
+/* ── Summary Paragraph ── */
+.analysis-text {
+  margin-top: 1rem;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+}
+
+/* ── Error ── */
+.error-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #f5c2c2;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #a32b2b;
+  background: #fff5f5;
+}
